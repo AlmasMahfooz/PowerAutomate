@@ -1,7 +1,7 @@
 #Not Possible via Power Automate.<br>
 Update File Properties action in SharePoint, available within Power Automate, allows you to modify metadata associated with files stored in document libraries.
 
-![Uploading image.png…](https://github.com/AlmasMahfooz/NotWorking/blob/main/SP0.png)
+![Uploading image.png…](https://github.com/AlmasMahfooz/PowerAutomateExamples/blob/main/Update%20Sensitivity/SP0.png)
 
 But Update file properties don't provide a way to update any of the fields related to labels.
 'OData__DisplayName' is the field name for Sensitivity data information, two other fields are Label ID Label Display Name.
@@ -9,7 +9,7 @@ Sensitivity/OData_DisplayName and SensitivityLabelName both contain the value of
 "{SensitivityLabelId}": "ec7c3683-4e14-4efa-b36b-9868c5883c6f",
 "{SensitivityLabelName}": "Internal"
 
-![Uploading image.png…](https://github.com/AlmasMahfooz/NotWorking/blob/main/SP1.png)
+![Uploading image.png…](https://github.com/AlmasMahfooz/PowerAutomateExamples/blob/main/Update%20Sensitivity/SP1.png)
 
 
 Tried Send an HTTP request to SharePoint but it seems it doesn't recognize the label fields.
@@ -19,13 +19,13 @@ json('{"Accept":"application/json;odata=verbose","Content-Type":"application/jso
 
 
 
-![Uploading image.png…](https://github.com/AlmasMahfooz/NotWorking/blob/main/SP2.png)
+![Uploading image.png…](https://github.com/AlmasMahfooz/PowerAutomateExamples/blob/main/Update%20Sensitivity/SP2.png)
 
 
 When added sensitivity label ID for update it gives error
 Action 'Send_an_HTTP_request_to_SharePoint' failed: Column 'SensitivityLabelId' does not exist. It may have been deleted by another user.
 
-![Uploading image.png…](https://github.com/AlmasMahfooz/NotWorking/blob/main/SP4.png)
+![Uploading image.png…](https://github.com/AlmasMahfooz/PowerAutomateExamples/blob/main/Update%20Sensitivity/SP4.png)
 
 While searching for error, overall suggestion is that Sensitivity Labels fields are related to Purview and could be update through Microsoft Graph API's assignSensitivityLabel or Powershell.
 I also tried using Graph API POST action but still getting errors and someone somewhere mentioned that its usage is metered and need to enable something at the end of Microsoft Graph.
